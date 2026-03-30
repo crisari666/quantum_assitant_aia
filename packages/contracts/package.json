@@ -10,7 +10,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./schemas/message-event.json": "./schemas/message-event.json"
+    "./schemas/message-event.schema.json": "./schemas/message-event.schema.json"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json"

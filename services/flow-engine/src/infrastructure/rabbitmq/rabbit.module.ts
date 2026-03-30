@@ -1,10 +1,11 @@
 import { Global, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { RabbitBootstrapService } from './rabbit-bootstrap.service';
+import { FlowRabbitService } from './flow-rabbit.service';
 
 @Global()
 @Module({
   imports: [ConfigModule],
-  providers: [RabbitBootstrapService],
+  providers: [FlowRabbitService],
+  exports: [FlowRabbitService],
 })
 export class RabbitModule {}

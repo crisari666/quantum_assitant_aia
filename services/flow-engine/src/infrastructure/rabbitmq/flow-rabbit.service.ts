@@ -1,15 +1,18 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { connect, type Channel } from 'amqplib';
+import { connect, type Channel, type ConsumeMessage } from 'amqplib';
 
 const EXCHANGE = 'crm.events';
+const QUEUE = 'crm.flow-engine.message-ingested';
+const ROUTING_KEY = 'channel.message.ingested';
 
 type AmqpConnection = Awaited<ReturnType<typeof connect>>;
 
 @Injectable()
-export class RabbitBootstrapService implements OnModuleInit, OnModuleDestroy {
+export class FlowRabbitService implements OnModuleInit, OnModuleDestroy {
   private connection: AmqpConnection | null = null;
   private channel: Channel | null = null;
+  private queueName: string | null = null;
 
   constructor(private readonly config: ConfigService) {}
 
@@ -21,14 +24,9 @@ export class RabbitBootstrapService implements OnModuleInit, OnModuleDestroy {
       const ch = await conn.createChannel();
       this.channel = ch;
       await ch.assertExchange(EXCHANGE, 'topic', { durable: true });
-      const q = await ch.assertQueue('crm.flow-engine.message-ingested', { durable: true });
-      await ch.bindQueue(q.queue, EXCHANGE, 'channel.message.ingested');
-      await ch.consume(q.queue, (msg) => {
-        if (msg) {
-          console.log('[flow-engine] message received', msg.content.toString().slice(0, 200));
-          ch.ack(msg);
-        }
-      });
+      const q = await ch.assertQueue(QUEUE, { durable: true });
+      await ch.bindQueue(q.queue, EXCHANGE, ROUTING_KEY);
+      this.queueName = q.queue;
     } catch (e) {
       console.warn('[flow-engine] RabbitMQ optional at boot:', (e as Error).message);
     }
@@ -37,5 +35,20 @@ export class RabbitBootstrapService implements OnModuleInit, OnModuleDestroy {
   async onModuleDestroy() {
     await this.channel?.close().catch(() => undefined);
     await this.connection?.close().catch(() => undefined);
+  }
+
+  getChannel(): Channel | null {
+    return this.channel;
+  }
+
+  async consume(
+    handler: (msg: ConsumeMessage, ch: Channel) => void | Promise<void>,
+  ): Promise<void> {
+    const ch = this.channel;
+    const qn = this.queueName;
+    if (!ch || !qn) return;
+    await ch.consume(qn, (msg) => {
+      if (msg) void handler(msg, ch);
+    });
   }
 }

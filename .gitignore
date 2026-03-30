@@ -27,6 +27,7 @@ Thumbs.db
 *.swp
 *.tmp
 .idea/
+.vscode/
 
 # Terraform / k8s secrets (when added)
 *.tfstate*

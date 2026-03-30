@@ -87,16 +87,16 @@ description: "Task list for Omnichannel AI CRM Platform (001-omnichannel-ai-crm)
 
 ### Implementation
 
-- [ ] T024 [P] [US2] Add entities `ChannelConnector`, `Conversation`, `ConversationEvent` in `services/api-gateway/src/modules/channels/entities/`
-- [ ] T025 [US2] Implement channel webhook ingress validating and mapping payload in `services/api-gateway/src/modules/channels/webhook.controller.ts`
-- [ ] T026 [US2] Implement `ChannelEventsPublisher` publishing `channel.message.ingested` with AJV validation against `packages/contracts` in `services/api-gateway/src/modules/channels/channel-events.publisher.ts`
-- [ ] T027 [US2] Implement `MessageIngestedConsumer` + idempotency using Redis keys in `services/flow-engine/src/consumers/message-ingested.consumer.ts`
-- [ ] T028 [US2] Implement `ApiGatewayClient` in `services/flow-engine/src/clients/api-gateway.client.ts` to persist `conversation_events` via internal routes (define guarded internal controllers under `services/api-gateway/src/internal/`)
-- [ ] T029 [US2] Implement internal conversation append endpoint in `services/api-gateway/src/internal/conversation-events.internal.controller.ts`
-- [ ] T030 [P] [US2] Implement `OutboundModule` internal dispatch endpoint in `services/api-gateway/src/modules/outbound/outbound.internal.controller.ts` for text replies
-- [ ] T031 [US2] Implement minimal `FlowRunnerService` stub (single echo / static reply) in `services/flow-engine/src/engine/flow-runner.service.ts` triggered after ingest
-- [ ] T032 [P] [US2] Create Fastify server entry `services/voice-gateway/src/index.ts` with WS route `/v1/voice/session` per `specs/001-omnichannel-ai-crm/contracts/voice-gateway-protocol.md`
-- [ ] T033 [US2] Implement streaming pipeline skeleton `services/voice-gateway/src/pipeline/stt-tts-llm.ts` (Deepgram, ElevenLabs, LLM HTTP) with latency span logs per contract
+- [x] T024 [P] [US2] Add entities `ChannelConnector`, `Conversation`, `ConversationEvent` in `services/api-gateway/src/modules/channels/entities/`
+- [x] T025 [US2] Implement channel webhook ingress validating and mapping payload in `services/api-gateway/src/modules/channels/webhook.controller.ts`
+- [x] T026 [US2] Implement `ChannelEventsPublisher` publishing `channel.message.ingested` with AJV validation against `packages/contracts` in `services/api-gateway/src/modules/channels/channel-events.publisher.ts`
+- [x] T027 [US2] Implement `MessageIngestedConsumer` + idempotency using Redis keys in `services/flow-engine/src/consumers/message-ingested.consumer.ts`
+- [x] T028 [US2] Implement `ApiGatewayClient` in `services/flow-engine/src/clients/api-gateway.client.ts` to persist `conversation_events` via internal routes (define guarded internal controllers under `services/api-gateway/src/internal/`)
+- [x] T029 [US2] Implement internal conversation append endpoint in `services/api-gateway/src/internal/conversation-events.internal.controller.ts`
+- [x] T030 [P] [US2] Implement `OutboundModule` internal dispatch endpoint in `services/api-gateway/src/modules/outbound/outbound.internal.controller.ts` for text replies
+- [x] T031 [US2] Implement minimal `FlowRunnerService` stub (single echo / static reply) in `services/flow-engine/src/engine/flow-runner.service.ts` triggered after ingest
+- [x] T032 [P] [US2] Create Fastify server entry `services/voice-gateway/src/index.ts` with WS route `/v1/voice/session` per `specs/001-omnichannel-ai-crm/contracts/voice-gateway-protocol.md`
+- [x] T033 [US2] Implement streaming pipeline skeleton `services/voice-gateway/src/pipeline/stt-tts-llm.ts` (Deepgram, ElevenLabs, LLM HTTP) with latency span logs per contract
 
 **Checkpoint**: Text path end-to-end + voice gateway session handshake; constitution latency instrumentation hooks in place.
 
@@ -231,6 +231,6 @@ Then wire T027–T031 sequentially through flow-engine.
 
 ## Notes
 
-- **Task count**: **57** tasks total — **23 completed** (Phases 1–3 / MVP); **34** remain (US2–US5 + Polish).  
-- **Per story**: US1: 6 done, US2: 10, US3: 9, US4: 4, US5: 6 (implementation tasks only).  
+- **Task count**: **57** tasks total — **33 completed** (through US2); **24** remain (US3–US5 + Polish).  
+- **Per story**: US1: 6 done, US2: 10 done, US3: 9, US4: 4, US5: 6 (implementation tasks only).  
 - **Format**: All lines use `- [ ]` / `- [x] Tnnn` with `[P]` and `[USn]` where required; descriptions include concrete paths.
