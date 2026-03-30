@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-assistant.local/schemas/message-event.json",
+  "title": "CanonicalMessageEvent",
+  "description": "Normalized inbound (or mirrored outbound) message after channel adapters. Published to RabbitMQ with routing key channel.message.ingested.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "occurred_at",
+    "tenant_id",
+    "channel_connector_id",
+    "conversation",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique id for deduplication (idempotency_key source)."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tenant_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "channel_connector_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "conversation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["external_thread_id"],
+      "properties": {
+        "external_thread_id": {
+          "type": "string",
+          "description": "Stable thread id from channel (e.g. WhatsApp chat jid, Twilio CallSid+segment)."
+        },
+        "conversation_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Internal id when already resolved; workers may omit on first message."
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["text", "media", "voice_transcript", "system"]
+        },
+        "text": { "type": "string" },
+        "media": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Mime, url or storage ref; shape defined per channel adapter."
+        },
+        "locale": { "type": "string" },
+        "raw_reference": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Opaque adapter metadata for support (not for business logic)."
+        }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "correlation_id": { "type": "string", "format": "uuid" },
+        "parent_span_id": { "type": "string" }
+      }
+    }
+  }
+}

@@ -17,21 +17,30 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: [Primary: **TypeScript** on **Node.js** LTS (e.g. 22.x) for apps and services; shell YAML/JSON only for SpecKit and infra. Mark NEEDS CLARIFICATION if the feature introduces another runtime.]  
+**Primary Dependencies**: [From spec/plan — e.g. **Next.js** (portal), **NestJS** (APIs/workers), **Fastify** (voice WS gateway if used), **React Flow** (DAG UI), client SDKs per integrations. Omit patch-only packages.]  
+**Storage**: [Durable stores from spec entities and NFRs — e.g. **PostgreSQL** with **RLS**, **Redis** for ephemeral state, object storage, or N/A]  
+**Testing**: [Unit/integration/contract approach — e.g. **Vitest** or **Jest**, **Supertest**, **Pact**, **Testcontainers**, **k6**. Tie critical paths to spec acceptance scenarios.]  
+**Target Platform**: [e.g. **Linux** containers (Kubernetes or Docker Compose), HTTPS ingress; **browser** for Next.js; no iOS/Android unless the spec explicitly adds them]  
+**Project Type**: [e.g. **pnpm** (+ Turbo/Nx) **monorepo**: `apps/web` + `services/*`; or a slim **NestJS API + Next.js** split per plan.md]  
+**Performance Goals**: [Quantitative targets from spec success criteria and constitution — e.g. API p95 latency, voice/STT-TTS budgets, throughput, concurrent sessions]  
+**Constraints**: [Non-functional rules — e.g. multi-tenant isolation, max payload size, offline mode, compliance, event delivery semantics]  
+**Scale/Scope**: [Volume and surface from spec — e.g. tenants, concurrent users, regions, screens/modules, integration count]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify against `.specify/memory/constitution.md` (Quantum Assistant):
+
+- **Multi-tenant & RLS**: New or changed PostgreSQL data paths include RLS design and tests; no cross-tenant
+  access without documented bypass.
+- **Voice latency**: STT/TTS loop changes state how <100ms budget is preserved or justify in Complexity
+  Tracking with evidence.
+- **DAG flows**: Flow changes stay acyclic, versioned/validated as appropriate; no unbounded ad-hoc branching
+  where a DAG extension is required.
+- **Stack**: Next.js, NestJS, PostgreSQL, Redis, RabbitMQ only unless exception is recorded in Complexity
+  Tracking.
 
 ## Project Structure
 

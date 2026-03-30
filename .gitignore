@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & debug
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test & coverage
+coverage/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.idea/
+
+# Terraform / k8s secrets (when added)
+*.tfstate*
+.terraform/
+*.secret.yaml
+kubeconfig*

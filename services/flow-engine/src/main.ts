@@ -1,0 +1,15 @@
+import 'reflect-metadata';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  const port = Number(process.env.PORT ?? 4010);
+  await app.listen(port);
+  console.log(`flow-engine listening on ${port}`);
+}
+
+bootstrap().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

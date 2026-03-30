@@ -1,0 +1,191 @@
+openapi: 3.1.0
+info:
+  title: Quantum Assistant Internal Service APIs (v0 sketch)
+  version: 0.1.0
+  description: >
+    Synchronous boundaries between Main API, Flow Engine, and Integration Proxy.
+    Implementations live in NestJS services; this file is the Spec Kit contract stub.
+
+servers:
+  - url: https://api-gateway.internal
+    description: Main API (tenant-facing + internal routes)
+  - url: https://flow-engine.internal
+  - url: https://integration-proxy.internal
+
+paths:
+  /internal/v1/flows/{publishId}/resolve:
+    get:
+      summary: Fetch published flow graph and trigger map for execution
+      parameters:
+        - name: publishId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: X-Tenant-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Published DAG snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FlowPublishSnapshot"
+        "404":
+          description: Unknown publish or tenant mismatch
+
+  /internal/v1/conversations/{conversationId}/context:
+    get:
+      summary: Read merged conversation context (optional; may be Redis-only in MVP)
+      parameters:
+        - name: conversationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: X-Tenant-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConversationContext"
+
+  /internal/v1/agent-targets:
+    post:
+      summary: Upsert target state from Flow Engine success criteria
+      parameters:
+        - name: X-Tenant-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: X-Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentTargetUpsert"
+      responses:
+        "200":
+          description: Updated
+        "409":
+          description: Idempotency replay
+
+  /internal/v1/integrations/execute-http:
+    post:
+      summary: Run tenant-configured HTTP call with secret resolution inside Integration Proxy
+      servers:
+        - url: https://integration-proxy.internal
+      parameters:
+        - name: X-Tenant-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: X-Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HttpIntegrationRequest"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HttpIntegrationResponse"
+
+components:
+  schemas:
+    FlowPublishSnapshot:
+      type: object
+      required: [publishId, graph, triggers]
+      properties:
+        publishId:
+          type: string
+          format: uuid
+        graph:
+          type: object
+          description: DAG JSON (nodes/edges) — shape matches flow_publishes + definition join
+        triggers:
+          type: object
+    ConversationContext:
+      type: object
+      properties:
+        variables:
+          type: object
+          additionalProperties: true
+        active_target:
+          type: string
+          nullable: true
+    AgentTargetUpsert:
+      type: object
+      required: [conversationId, flowRunId, targetKey, status]
+      properties:
+        conversationId:
+          type: string
+          format: uuid
+        flowRunId:
+          type: string
+          format: uuid
+        targetKey:
+          type: string
+        status:
+          type: string
+          enum: [pending, achieved, failed, abandoned]
+        metadata:
+          type: object
+          additionalProperties: true
+    HttpIntegrationRequest:
+      type: object
+      required: [secretRef, method, urlTemplate]
+      properties:
+        secretRef:
+          type: string
+          description: integration_secrets.id or logical key
+        method:
+          type: string
+        urlTemplate:
+          type: string
+        headers:
+          type: object
+          additionalProperties:
+            type: string
+        bodyTemplate:
+          type: object
+          nullable: true
+    HttpIntegrationResponse:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+        headers:
+          type: object
+          additionalProperties:
+            type: string
+        body:
+          nullable: true
