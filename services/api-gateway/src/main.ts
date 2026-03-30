@@ -14,8 +14,8 @@ async function bootstrap() {
       forbidNonWhitelisted: true,
     }),
   );
-  app.enableCors({ origin: process.env.WEB_ORIGIN ?? 'http://localhost:3000', credentials: true });
-  const port = Number(process.env.PORT ?? 5000);
+  app.enableCors({ origin: '*' });
+  const port = Number(process.env.PORT ?? 4000);
   await app.listen(port);
   console.log(`api-gateway listening on ${port}`);
 }

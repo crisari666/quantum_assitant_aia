@@ -8,7 +8,7 @@ export class ApiGatewayClient {
   constructor(private readonly config: ConfigService) {}
 
   private baseUrl(): string {
-    return this.config.get<string>('API_GATEWAY_URL', 'http://127.0.0.1:5000').replace(/\/$/, '');
+    return this.config.get<string>('API_GATEWAY_URL', 'http://127.0.0.1:4000').replace(/\/$/, '');
   }
 
   private secret(): string {
