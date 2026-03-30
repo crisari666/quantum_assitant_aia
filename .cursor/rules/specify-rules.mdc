@@ -1,0 +1,39 @@
+---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# quantum-assistant Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-03-29
+
+## Active Technologies
+- TypeScript on Node.js 22 LTS (align versions across services in repo root tooling). + Next.js (App Portal), NestJS (Main API, Flow Engine, Integration Proxy), Fastify (001-omnichannel-ai-crm)
+- PostgreSQL 16+ (multi-tenant canonical store, RLS); Redis 7+ (conversation state, Baileys auth (001-omnichannel-ai-crm)
+
+- TypeScript; Node.js LTS for all services (NestJS backend, Next.js frontend, Baileys workers). + NestJS (API, webhooks, Voice Gateway WebSocket), Next.js (dashboard, QR linking UI), (001-omnichannel-ai-crm)
+
+## Project Structure
+
+```text
+backend/
+frontend/
+tests/
+```
+
+## Commands
+
+npm test && npm run lint
+
+## Code Style
+
+TypeScript; Node.js LTS for all services (NestJS backend, Next.js frontend, Baileys workers).: Follow standard conventions
+
+## Recent Changes
+- 001-omnichannel-ai-crm: Added TypeScript on Node.js 22 LTS (align versions across services in repo root tooling). + Next.js (App Portal), NestJS (Main API, Flow Engine, Integration Proxy), Fastify
+
+- 001-omnichannel-ai-crm: Added TypeScript; Node.js LTS for all services (NestJS backend, Next.js frontend, Baileys workers). + NestJS (API, webhooks, Voice Gateway WebSocket), Next.js (dashboard, QR linking UI),
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

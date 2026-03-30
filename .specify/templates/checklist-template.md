@@ -15,6 +15,7 @@
   - Feature requirements from spec.md
   - Technical context from plan.md
   - Implementation details from tasks.md
+  - `.specify/memory/constitution.md` (RLS, voice latency, DAG flows, mandated stack) when relevant
   
   DO NOT keep these sample items in the generated checklist file.
   ============================================================================

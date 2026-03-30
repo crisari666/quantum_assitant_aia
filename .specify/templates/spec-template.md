@@ -82,6 +82,13 @@
   Fill them out with the right functional requirements.
 -->
 
+### Constitution alignment *(reference)*
+
+Feature specs MUST remain consistent with `.specify/memory/constitution.md`: multi-tenant isolation
+(PostgreSQL RLS), voice real-time latency expectations where applicable, DAG-based flow behavior when defining
+agent or automation logic, and the mandated stack (Next.js, NestJS, PostgreSQL, Redis, RabbitMQ). Flag
+NEEDS CLARIFICATION when a requirement would violate a principle without an explicit plan exception.
+
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
